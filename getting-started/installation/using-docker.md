@@ -1,61 +1,27 @@
 # 🐋 Using Docker
 
-## Installing Docker for Windows/Mac
-
 {% hint style="success" %}
 If Python is available it is recommended to install NetExec with pipx
 {% endhint %}
-{% hint style="warning" %}
-For Windows and Mac (x86_64/arm64) we recommend installing Docker Desktop. Especially Mac, as installation tends to be flaky via other means.
-{% endhint %}
 
-Download Docker Desktop:
-[https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
+Install Docker by following the [official guide](https://docs.docker.com/engine/install/).
 
-{% hint style="info" %}
-Requires Windows 10/11 Pro, Enterprise, or Education and CPU virtualization enabled in BIOS (Intel VT-x / AMD-V)
-{% endhint %}
-
-After installation, the Docker Desktop process needs to be running and can be backgrounded
-
-## Installing Docker for Unix
-
-{% hint style="success" %}
-Docker can be installed on WSL2, as this version does not treat Docker as a nested hypervisor
-{% endhint %}
-
-## Installing Docker for Ubuntu/Debian
+## Running NetExec
 
 ```bash
-apt install docker.io
-systemctl start docker
-systemctl enable docker
+docker run --rm -it -v nxc:/root/.nxc ghcr.io/pennyw0rth/netexec:latest smb <target>
 ```
 
-## Installing Docker for Arch Linux
+The `nxc` volume keeps your NetExec configuration, logs and workspaces between runs.
+
+Updating the image:
 
 ```bash
-pacman -S docker
-systemctl start docker
-systemctl enable docker
+docker pull ghcr.io/pennyw0rth/netexec:latest
 ```
 
-{% hint style="info" %}
-To avoid running Docker as root, without `sudo`
+The image is built for amd64. On other platforms, build it yourself and use `netexec` as the image name:
 
 ```bash
-usermod -aG docker $USER
-```
-
-{% endhint %}
-
-## Building NetExec Docker Container
-
-Building and running the container
-
-```bash
-git clone https://github.com/Pennyw0rth/NetExec
-cd NetExec
-docker build -t netexec .
-docker run --rm -it netexec --help
+docker build -t netexec https://github.com/Pennyw0rth/NetExec.git
 ```
