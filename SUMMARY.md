@@ -51,6 +51,8 @@
   * [🆕 Enumerate Logged-On Users with the Remote Registry Service](smb-protocol/enumeration/enumerate-logged-on-users-winreg.md)
   * [Enumerate Logged-On Users with the Workstation Service](smb-protocol/enumeration/enumerate-logged-on-users-wkssvc.md)
   * [Enumerate Shares and Access](smb-protocol/enumeration/enumerate-shares-and-access.md)
+  * [🆕 Enumerate Onelogon Allow-List](smb-protocol/enumeration/onelogon.md)
+  * [🆕 Drop .library-ms for NTLM Coercion](smb-protocol/enumeration/drop-library-ms.md)
   * [🆕 Enumerate Network Interfaces](smb-protocol/enumeration/enumerate-network-interfaces.md)
   * [Enumerate NTLMv1](smb-protocol/enumeration/enumerate-ntlmv1.md)
   * [Enumerate Disks](smb-protocol/enumeration/enumerate-disks.md)
@@ -80,6 +82,7 @@
   * [Dump SAM](smb-protocol/obtaining-credentials/dump-sam.md)
   * [Dump LSA](smb-protocol/obtaining-credentials/dump-lsa.md)
   * [Dump NTDS.dit](smb-protocol/obtaining-credentials/dump-ntds.dit.md)
+  * [🆕 Extract Credentials from WDS/MDT Shares](smb-protocol/obtaining-credentials/wds-mdt.md)
   * [Dump LSASS](smb-protocol/obtaining-credentials/dump-lsass.md)
   * [Dump DPAPI](smb-protocol/obtaining-credentials/dump-dpapi.md)
   * [🆕 Dump with BackupOperator Priv](smb-protocol/obtaining-credentials/dump-backupop.md)
@@ -132,6 +135,8 @@
 * [Check LDAP Signing](ldap-protocol/check-ldap-signing.md)
 * [Read DACL Rights](ldap-protocol/read-dacl-right.md)
 * [Extract gMSA Secrets](ldap-protocol/extract-gmsa-secrets.md)
+* [🆕 Tombstoned AD Objects](ldap-protocol/tombstone.md)
+* [🆕 Certipy Find](ldap-protocol/certipy-find.md)
 * [Bloodhound Ingestor](ldap-protocol/bloodhound-ingestor.md)
 * [🆕 List DC IP / Enum Trust](ldap-protocol/dc-list.md)
 * [🆕 Abuse Domain Trust: Raisechild](ldap-protocol/raisechild.md)
@@ -168,6 +173,12 @@
 * [MSSQL Linked Servers](mssql-protocol/mssql-linked-servers.md)
 * [🆕 Dump Database Hashes](mssql-protocol/mssql-db-hash.md)
 * [🆕 List Database Backup](mssql-protocol/mssql-list-backups.md)
+* [🆕 Dump Database Hashes](mssql-protocol/mssql-db-hash.md)
+* [🆕 List Database Backup](mssql-protocol/mssql-list-backups.md)
+* [🆕 Crawl MSSQL for Secrets](mssql-protocol/mssql-dumper.md)
+* [🆕 Dump SAM](mssql-protocol/obtaining-credentials/dump-sam.md)
+* [🆕 Dump LSA](mssql-protocol/obtaining-credentials/dump-lsa.md)
+* [🆕 Dump DPAPI](mssql-protocol/obtaining-credentials/dump-dpapi.md)
 
 ## SSH protocol
 
@@ -195,6 +206,7 @@
 * [Password Spraying](wmi-protocol/password-spraying.md)
 * [Authentication](wmi-protocol/authentication.md)
 * [Command Execution](wmi-protocol/command-execution.md)
+* [🆕 Dump DPAPI](wmi-protocol/obtaining-credentials/dump-dpapi.md)
 
 ## NFS Protocol
 

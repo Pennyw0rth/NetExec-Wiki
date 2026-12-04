@@ -44,16 +44,18 @@ nxc smb <ip> -u '' -p '' -M ms17-010
 
 #### Enumerate CVEs
 
-```
-Currently supported CVEs:
-CVE-2025-33073 (NTLM Reflection)
-CVE-2025-58726 (Ghost SPN)
-CVE-2025-54918 (NTLM MIC Bypass)
-CVE-2025-53779 (BadSuccessor)
-CVE-2024-49019 (EKUwu / ESC15)
-CVE-2026-54121 (Certighost)
-CVE-2026-27912 (ResetNightmare)
-```
+Checks whether a host is still vulnerable to a set of known CVEs. Currently supported:
+
+| CVE | Name | What it checks |
+| --- | --- | --- |
+| CVE-2025-33073 | NTLM Reflection | Reflective NTLM relay back to the originating host for SYSTEM-level code execution over SMB. |
+| CVE-2025-58726 | Ghost SPN | SPN-handling flaw letting an attacker bypass SMB/LDAP signing via a crafted service principal name. |
+| CVE-2025-54918 | NTLM MIC Bypass | Strips/forges the NTLM Message Integrity Check so a relayed auth survives signing checks. |
+| CVE-2025-53779 | BadSuccessor | Abuse of dMSA "successor" linkage to escalate to the privileges of a target account. |
+| CVE-2024-49019 | EKUwu / ESC15 | Default v1 certificate templates allow requesting a cert with an arbitrary EKU (e.g. client auth) for impersonation. |
+| CVE-2026-54121 | Certighost | ADCS flaw allowing certificate-based takeover without normal enrollment rights. |
+| CVE-2026-27912 | ResetNightmare | Unauthorized password reset against a target principal. |
+| CVE-2026-70229 | LDAP Signing Bypass (KB5126646) | Cross-user re-authentication bypass: enforcing LDAP signing alone does **not** stop an NTLM relay to LDAP on an unpatched DC. |
 
 ```bash
 nxc smb <ip> -u 'user' -p 'pass' -M enum_cve
