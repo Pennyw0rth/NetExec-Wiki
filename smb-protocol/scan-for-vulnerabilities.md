@@ -44,25 +44,41 @@ nxc smb <ip> -u '' -p '' -M ms17-010
 
 #### Enumerate CVEs
 
-```
-Currently supported CVEs:
-CVE-2025-33073 (NTLM Reflection)
-CVE-2025-58726 (Ghost SPN)
-CVE-2025-54918 (NTLM MIC Bypass)
-CVE-2025-53779 (BadSuccessor)
-CVE-2024-49019 (EKUwu / ESC15)
-CVE-2026-54121 (Certighost)
-CVE-2026-27912 (ResetNightmare)
-```
+Checks whether a host is still vulnerable to a set of known CVEs by comparing the remote OS build/UBR against known patched UBR values (registry). This does **not** prove the host is exploitable — verify yourself.
+
+Currently supported (from `enum_cve`):
+
+| Identifier | Alias | Notes from module |
+| --- | --- | --- |
+| CVE-2025-33073 | NTLM Reflection | Relay possible from SMB to any protocol (with signing: other protocols except SMB) |
+| CVE-2025-58726 | Ghost SPN | Relay possible from SMB using Ghost SPN for Kerberos reflection |
+| CVE-2025-54918 | NTLM MIC Bypass | DC-only; without CVE-2025-33073 only Windows Server 2025 is exploitable |
+| CVE-2025-53779 | BadSuccessor | DC-only; escalation to Domain Admin via dMSA Kerberos abuse |
+| CVE-2024-49019 | ESC15 / EKUwu | If host is an AD CS / CA server, it may be vulnerable to ESC15 |
+| CVE-2026-54121 | Certighost | If host is an AD CS / CA server, it may be vulnerable to Certighost |
+| CVE-2026-27912 | ResetNightmare | DC-only; password reset of any account via Kerberos change password abuse |
+| CVE-2026-102217 | PetitPotam WebDAV coercion | EFSRPC can coerce to a WebDAV listener; HTTP auth can be relayed to LDAP/LDAPS |
+| CVE-2026-118737 | Unsigned NTLM over HTTP | Coerced HTTP auth does not negotiate NTLM signing and can be relayed to LDAP |
+| KB5126646 | LDAP Signing Bypass ([CVE-2026-70229](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70229)) | DC-only; SMB-to-LDAP NTLM relay is possible even when LDAP signature is required. Module filter is still `KB5126646` (October 13, 2026 CU). |
 
 ```bash
 nxc smb <ip> -u 'user' -p 'pass' -M enum_cve
+nxc smb <ip> -u 'user' -p 'pass' -M enum_cve -o CVE=KB5126646
+nxc smb <ip> -u 'user' -p 'pass' -M enum_cve -o EXPLOITATION=True
 ```
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `CVE` | Filter to one CVE/KB identifier from the list above | `All` |
+| `EXPLOITATION` | Also print exploitation detail URLs from the module | `False` |
+
+{% hint style="info" %}
+`enum_cve` still matches this check with `-o CVE=KB5126646`. That KB is the October 13, 2026 cumulative update that patches **CVE-2026-70229** (LDAP signing bypass). The module docstring still says "no CVE assigned," but MSRC/SpecterOps track it as CVE-2026-70229.
+{% endhint %}
 
 {% hint style="warning" %}
 You need a credential for some of the vulnerability checks.
 {% endhint %}
-
 
 Or, try them all at once! Just list each one: `-M zerologon -M printnightmare`
 

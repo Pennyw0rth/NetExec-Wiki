@@ -15,6 +15,16 @@ For example to view all modules for the SMB protocol:
 ```bash
 nxc smb -L
 ```
+## Module categories
+
+`nxc <proto> -L` groups modules into **LOW PRIVILEGE** / **HIGH PRIVILEGE** and categories (`ENUMERATION`, `CREDENTIAL_DUMPING`, `PRIVILEGE_ESCALATION`). You can filter the listing by category name.
+
+```bash
+nxc smb -L
+nxc smb -L enumeration
+nxc smb -L credential_dumping
+nxc smb -L privilege_escalation
+```
 
 ### Using a Module
 
