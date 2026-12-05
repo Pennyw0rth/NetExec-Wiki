@@ -59,7 +59,7 @@ Currently supported (from `enum_cve`):
 | CVE-2026-27912 | ResetNightmare | DC-only; password reset of any account via Kerberos change password abuse |
 | CVE-2026-102217 | PetitPotam WebDAV coercion | EFSRPC can coerce to a WebDAV listener; HTTP auth can be relayed to LDAP/LDAPS |
 | CVE-2026-118737 | Unsigned NTLM over HTTP | Coerced HTTP auth does not negotiate NTLM signing and can be relayed to LDAP |
-| KB5126646 | LDAP Signing Bypass | DC-only; SMB-to-LDAP NTLM relay is possible even when LDAP signature is required (**no CVE assigned** in the module) |
+| KB5126646 | LDAP Signing Bypass ([CVE-2026-70229](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70229)) | DC-only; SMB-to-LDAP NTLM relay is possible even when LDAP signature is required. Module filter is still `KB5126646` (October 13, 2026 CU). |
 
 ```bash
 nxc smb <ip> -u 'user' -p 'pass' -M enum_cve
@@ -71,6 +71,10 @@ nxc smb <ip> -u 'user' -p 'pass' -M enum_cve -o EXPLOITATION=True
 | --- | --- | --- |
 | `CVE` | Filter to one CVE/KB identifier from the list above | `All` |
 | `EXPLOITATION` | Also print exploitation detail URLs from the module | `False` |
+
+{% hint style="info" %}
+`enum_cve` still matches this check with `-o CVE=KB5126646`. That KB is the October 13, 2026 cumulative update that patches **CVE-2026-70229** (LDAP signing bypass). The module docstring still says "no CVE assigned," but MSRC/SpecterOps track it as CVE-2026-70229.
+{% endhint %}
 
 {% hint style="warning" %}
 You need a credential for some of the vulnerability checks.
