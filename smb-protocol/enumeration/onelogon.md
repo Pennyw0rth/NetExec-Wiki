@@ -21,5 +21,3 @@ Paper / tooling: https://softsec.rub.de/files/pdf/woot2026-onelogon.pdf · https
 {% embed url="https://softsec.rub.de/files/pdf/woot2026-onelogon.pdf" %}
 
 {% embed url="https://github.com/rub-softsec/onelogon" %}
-
-{% embed url="https://x.com/al3x_n3ff/status/2069482623672435049" %}

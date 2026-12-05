@@ -44,27 +44,37 @@ nxc smb <ip> -u '' -p '' -M ms17-010
 
 #### Enumerate CVEs
 
-Checks whether a host is still vulnerable to a set of known CVEs. Currently supported:
+Checks whether a host is still vulnerable to a set of known CVEs by comparing the remote OS build/UBR against known patched UBR values (registry). This does **not** prove the host is exploitable — verify yourself.
 
-| CVE | Name | What it checks |
+Currently supported (from `enum_cve`):
+
+| Identifier | Alias | Notes from module |
 | --- | --- | --- |
-| CVE-2025-33073 | NTLM Reflection | Reflective NTLM relay back to the originating host for SYSTEM-level code execution over SMB. |
-| CVE-2025-58726 | Ghost SPN | SPN-handling flaw letting an attacker bypass SMB/LDAP signing via a crafted service principal name. |
-| CVE-2025-54918 | NTLM MIC Bypass | Strips/forges the NTLM Message Integrity Check so a relayed auth survives signing checks. |
-| CVE-2025-53779 | BadSuccessor | Abuse of dMSA "successor" linkage to escalate to the privileges of a target account. |
-| CVE-2024-49019 | EKUwu / ESC15 | Default v1 certificate templates allow requesting a cert with an arbitrary EKU (e.g. client auth) for impersonation. |
-| CVE-2026-54121 | Certighost | ADCS flaw allowing certificate-based takeover without normal enrollment rights. |
-| CVE-2026-27912 | ResetNightmare | Unauthorized password reset against a target principal. |
-| CVE-2026-70229 | LDAP Signing Bypass (KB5126646) | Cross-user re-authentication bypass: enforcing LDAP signing alone does **not** stop an NTLM relay to LDAP on an unpatched DC. |
+| CVE-2025-33073 | NTLM Reflection | Relay possible from SMB to any protocol (with signing: other protocols except SMB) |
+| CVE-2025-58726 | Ghost SPN | Relay possible from SMB using Ghost SPN for Kerberos reflection |
+| CVE-2025-54918 | NTLM MIC Bypass | DC-only; without CVE-2025-33073 only Windows Server 2025 is exploitable |
+| CVE-2025-53779 | BadSuccessor | DC-only; escalation to Domain Admin via dMSA Kerberos abuse |
+| CVE-2024-49019 | ESC15 / EKUwu | If host is an AD CS / CA server, it may be vulnerable to ESC15 |
+| CVE-2026-54121 | Certighost | If host is an AD CS / CA server, it may be vulnerable to Certighost |
+| CVE-2026-27912 | ResetNightmare | DC-only; password reset of any account via Kerberos change password abuse |
+| CVE-2026-102217 | PetitPotam WebDAV coercion | EFSRPC can coerce to a WebDAV listener; HTTP auth can be relayed to LDAP/LDAPS |
+| CVE-2026-118737 | Unsigned NTLM over HTTP | Coerced HTTP auth does not negotiate NTLM signing and can be relayed to LDAP |
+| KB5126646 | LDAP Signing Bypass | DC-only; SMB-to-LDAP NTLM relay is possible even when LDAP signature is required (**no CVE assigned** in the module) |
 
 ```bash
 nxc smb <ip> -u 'user' -p 'pass' -M enum_cve
+nxc smb <ip> -u 'user' -p 'pass' -M enum_cve -o CVE=KB5126646
+nxc smb <ip> -u 'user' -p 'pass' -M enum_cve -o EXPLOITATION=True
 ```
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `CVE` | Filter to one CVE/KB identifier from the list above | `All` |
+| `EXPLOITATION` | Also print exploitation detail URLs from the module | `False` |
 
 {% hint style="warning" %}
 You need a credential for some of the vulnerability checks.
 {% endhint %}
-
 
 Or, try them all at once! Just list each one: `-M zerologon -M printnightmare`
 

@@ -1,6 +1,6 @@
 # Crawl MSSQL for Secrets
 
-The `mssql_dumper` module searches user databases for sensitive columns (built-in PII/credential keywords) and optional regexes over cell values. Matches can be printed and saved for offline review.
+The `mssql_dumper` module searches user databases for sensitive **column names** (built-in PII/credential keywords via `USE_PRESET`) and optional **regexes over cell values** (`REGEX`). Matches can be printed and saved as JSON under `~/.nxc/modules/mssql-dumper/`.
 
 ***
 
@@ -26,9 +26,11 @@ nxc mssql <ip> -u user -p 'PASSWORD' -M mssql_dumper \
 | `SHOW_DATA` | Print matched row/cell values | `True` |
 | `LIKE_SEARCH` | Comma-separated column-name keywords, or path to a keyword file | (empty) |
 | `REGEX` | Semicolon-separated regexes matched against cell values | (empty) |
-| `USE_PRESET` | Use built-in PII/credential column keyword list | `True` |
-| `SAVE` | Persist results | `True` |
+| `USE_PRESET` | Use built-in PII/credential **column-name** keyword list | `True` |
+| `SAVE` | Write matches to a JSON file under `~/.nxc/modules/mssql-dumper/` | `True` |
+
+{% hint style="info" %}
+System databases (`master`, `model`, `msdb`, `tempdb`) are skipped.
+{% endhint %}
 
 #### References
-
-{% embed url="https://x.com/al3x_n3ff/status/2036842304552497315" %}

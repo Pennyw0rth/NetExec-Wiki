@@ -34,5 +34,3 @@ nxc ldap <dc-ip> -u user -p 'PASSWORD' -M tombstone -o ACTION=restore ID=f699599
 | `ID` | GUID / deleted-object id to restore (`ACTION=restore`) |
 
 #### References
-
-{% embed url="https://x.com/al3x_n3ff/status/2103490890106867715" %}

@@ -4,9 +4,11 @@ description: Dump DPAPI credentials using NetExec
 
 # Dump DPAPI
 
-You can dump DPAPI credentials over **WMI** with `--dpapi`. This loots masterkeys, Credential Manager, browsers, and scheduled-task creds — useful when SMB is monitored or blocked.
+You can dump DPAPI credentials over **WMI** with `--dpapi`. NetExec dumps LSA for SYSTEM DPAPI keys, collects user/SYSTEM masterkeys, then loots Credential Manager, Chromium/Firefox browsers, and vaults — useful when SMB is monitored or blocked.
 
-The same option is also available on WinRM and MSSQL. DPAPI-backed loot modules (`mobaxterm`, `mremoteng`, `rdcman`, `vnc`, `wam`, `wifi`) work on those protocols as well.
+The same `--dpapi` flag is also available on WinRM and MSSQL. DPAPI-backed loot modules that support WMI: `mobaxterm`, `mremoteng`, `rdcman`, `vnc`, `wam`, `wifi` (and `dpapi_hash`).
+
+Optional modifier on WMI: `--dpapi cookies`.
 
 ***
 
@@ -25,7 +27,3 @@ nxc wmi <ip> -u user -p 'PASSWORD' -M mobaxterm -M mremoteng -M rdcman -M vnc -M
 ```
 
 #### References
-
-{% embed url="https://x.com/al3x_n3ff/status/2099498723038416995" %}
-
-{% embed url="https://x.com/al3x_n3ff/status/1993714525481341302" %}

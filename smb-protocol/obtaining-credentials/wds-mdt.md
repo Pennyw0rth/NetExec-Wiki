@@ -33,5 +33,3 @@ nxc smb <wds-host> -u user -p 'PASSWORD' -M wds_mdt -o DOWNLOAD_WIM=True
 ```
 
 #### References
-
-{% embed url="https://x.com/al3x_n3ff/status/2128505337225359868" %}

@@ -20,7 +20,7 @@ nxc smb 192.168.1.0/24 -u user -p 'PASSWORDHERE' --shares WRITE
 
 ## Share type column
 
-`--shares` now prints a **Type** column so you can tell disk shares from printers, IPC, and cluster shares at a glance (`DISKTREE`, `PRINTQ`, `IPC`, etc.) instead of guessing from the share name/remark alone.
+`--shares` now prints a **Type** column so you can tell disk shares from printers, IPC, devices, and cluster shares at a glance (`DISKTREE`, `PRINTQ`, `IPC`, `DEVICE`, `CLUSTER_FS` / `CLUSTER_SOFS` / `CLUSTER_DFS`, plus a `,TEMPORARY` suffix when set) instead of guessing from the share name/remark alone.
 
 ```bash
 nxc smb <ip> -u user -p 'PASSWORDHERE' --shares
@@ -38,7 +38,13 @@ public          READ,WRITE      DISKTREE
 
 ## ACL-based share write detection
 
-Share permissions are now resolved via **ACL enumeration** by default (no temp-file write probe). If write access comes from ACLs rather than classic share permissions, the Permissions column is tagged with `(ACL)` — e.g. `READ,WRITE (ACL)`.
+By default, `--shares` checks write access by opening the share root with specific access masks (**no temp file/dir is created**). Labels:
+
+- `WRITE` — direct write (`GENERIC_WRITE` / `FILE_ADD_FILE`)
+- `WRITE (SUBDIR)` — can create subdirectories only
+- `WRITE (ACL)` — has `WRITE_DAC` / `WRITE_OWNER` (can grant yourself write via ACL changes; "indirect" write). Example: `READ,WRITE (ACL)`
+
+If direct `WRITE` is present, the more granular labels are suppressed.
 
 ```bash
 nxc smb <ip> -u user -p 'PASSWORDHERE' --shares
@@ -51,6 +57,5 @@ nxc smb <ip> -u user -p 'PASSWORDHERE' --shares --file-write-check
 ```
 
 {% hint style="info" %}
-`--file-write-check` requires `--shares`. Default behavior is ACL-based and does not write files to the share.
+`--file-write-check` requires `--shares`. It creates and deletes a temp file/dir (can catch AV/EDR/quota blocks the ACL check misses, but leaves a brief artifact if delete fails). Default ACL-based check does not write files.
 {% endhint %}
-

@@ -28,5 +28,3 @@ This is separate from the older `-M adcs` helper, which lists PKI enrollment ser
 {% endhint %}
 
 #### References
-
-{% embed url="https://x.com/al3x_n3ff/status/1974869084107128832" %}
