@@ -173,8 +173,6 @@
 * [MSSQL Linked Servers](mssql-protocol/mssql-linked-servers.md)
 * [🆕 Dump Database Hashes](mssql-protocol/mssql-db-hash.md)
 * [🆕 List Database Backup](mssql-protocol/mssql-list-backups.md)
-* [🆕 Dump Database Hashes](mssql-protocol/mssql-db-hash.md)
-* [🆕 List Database Backup](mssql-protocol/mssql-list-backups.md)
 * [🆕 Crawl MSSQL for Secrets](mssql-protocol/mssql-dumper.md)
 * [🆕 Dump SAM](mssql-protocol/obtaining-credentials/dump-sam.md)
 * [🆕 Dump LSA](mssql-protocol/obtaining-credentials/dump-lsa.md)
