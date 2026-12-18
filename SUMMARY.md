@@ -139,6 +139,7 @@
 * [🆕 Enumerate SCCM](ldap-protocol/enumerate-sccm.md)
 * [🆕 Enumerate Entra ID](ldap-protocol/enumerate-entra-id.md)
 * [🆕 Dump PSO](dump-pso.md)
+* [🆕 Dump WDS/MDT](dump-wds-mdt.md)
 * [🆕 Enumerate scriptPath](ldap-protocol/get-scriptpath.md)
 * [🆕 Enumerate Unsecure DNS Zones](ldap-protocol/enumerate-unsecure-dns-zones.md)
 
