@@ -2,7 +2,7 @@
 description: Discover WDS servers and extract deployment credentials from WDS/MDT shares
 ---
 
-# Dump WDS/MDT credentials 
+# 🆕 Dump WDS/MDT
 
 Windows Deployment Services (WDS) and the Microsoft Deployment Toolkit (MDT) install Windows over the network (PXE). To join machines to the domain and run task sequences unattended, they store service account credentials in plaintext config files and inside the boot images. Any share you can read then becomes a source of credentials.
 
@@ -27,10 +27,10 @@ nxc smb 192.168.0.10 -u user -p password -M wds_mdt
 
 ### Shares to expect
 
-| Share | Role | Typical access |
-| --- | --- | --- |
-| `REMINST` / `RemoteInstall` | WDS remote install folder (holds boot/install `.wim` images) | Often readable by **any domain user** |
-| `DeploymentShare$` | MDT deployment share (task sequences, control files) | Usually restricted to **administrators / deployment accounts** |
+| Share                       | Role                                                         | Typical access                                                 |
+| --------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------- |
+| `REMINST` / `RemoteInstall` | WDS remote install folder (holds boot/install `.wim` images) | Often readable by **any domain user**                          |
+| `DeploymentShare$`          | MDT deployment share (task sequences, control files)         | Usually restricted to **administrators / deployment accounts** |
 
 Not every host has both: a plain WDS server exposes `REMINST`, an MDT server exposes `DeploymentShare$`, and a combined setup exposes both.
 
@@ -55,4 +55,8 @@ nxc smb 192.168.0.10 -u user -p password -M wds_mdt -o DOWNLOAD_WIM=true
 
 Extracted files and downloaded images are stored under `~/.nxc/modules/wds_mdt/`.
 
-*For more information, read the following article : https://le-guide-du-secops.fr/2025/09/17/quid-de-la-securite-du-role-windows-deployment-services-wds/*
+### Sources
+
+For more information, check out the following article:
+
+{% embed url="https://le-guide-du-secops.fr/2025/09/17/quid-de-la-securite-du-role-windows-deployment-services-wds/" %}

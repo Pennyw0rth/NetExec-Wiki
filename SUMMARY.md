@@ -122,7 +122,7 @@
 * [Machine Account Quota](ldap-protocol/machine-account-quota.md)
 * [Get User Descriptions](ldap-protocol/get-user-descriptions.md)
 * [Dump gMSA](ldap-protocol/dump-gmsa.md)
-* [🆕 Check for NTLM Signing](ldap-protocol/ntlm-signing-ldap.md‎)
+* [🆕 Check for NTLM Signing](ldap-protocol/check-for-ntlm-signing.md)
 * [Pre2k Computer Account Abuse](ldap-protocol/pre2k.md)
 * [🆕 Modify Group](ldap-protocol/modify-group.md)
 * [🆕 Shadow Credentials Attack](ldap-protocol/shadow-credentials.md)
